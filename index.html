@@ -7,41 +7,41 @@
   <title>Weather App</title>
 
   <!-- Favicon -->
-  <link rel="shortcut icon" href="img/bg.jpg" type="image/x-icon">
+  <link rel="icon" type="image/x-icon" href="img/bg.jpg">
 
-  <!-- CSS -->
-  <link rel="stylesheet" href="style.css">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-    integrity="sha512-0CfqkuO5SpM90+hXANOpM6DqhqVxWCkVZ7HJ1UCwbJZdtLSnCgXJS3jmrRB+UBqE2MKxRLAx5LE8ZVl7Y7PcgQ=="
-    crossorigin="anonymous"
-    referrerpolicy="no-referrer" />
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
 
   <!-- SweetAlert -->
   <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 </head>
 
-<body>
-  <div class="app-main" id="parent">
-    <div class="header">
-      <h4>Get Weather</h4>
-    </div>
+<body class="min-h-screen bg-cover bg-center flex items-center justify-center"
+      style="background-image: url('img/bg1.jpg');">
 
-    <div class="searchInputBox">
-      <input
-        type="text"
-        id="input-box"
-        class="input-box"
-        placeholder="Enter city name">
-    </div>
+  <div id="parent"
+       class="bg-white/40 backdrop-blur-lg shadow-2xl rounded-2xl p-8 w-[90%] sm:w-[60%] lg:w-[32%] text-center space-y-6">
 
-    <!-- Weather output container -->
-    <div class="weather-body" id="weather-body"></div>
+    <h2 class="text-3xl font-extrabold text-pink-600 tracking-wide">
+      Get Weather
+    </h2>
+
+    <input
+      id="input-box"
+      type="text"
+      placeholder="Enter city name"
+      class="w-full px-4 py-3 rounded-xl text-xl text-orange-600 font-medium outline-none
+             focus:ring-4 focus:ring-orange-300 shadow shadow-orange-200">
+
+    <div id="weather-body"
+         class="hidden text-white rounded-xl p-5 space-y-4 bg-gradient-to-b from-pink-600 to-orange-500">
+    </div>
   </div>
 
-  <!-- Load JavaScript modules -->
   <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -1,31 +1,38 @@
 import { dateManage, getTime, getIconClass } from "./utils.js";
 
 export const displayWeather = weather => {
-  const weatherBody = document.getElementById("weather-body");
+  const el = document.getElementById("weather-body");
   const today = new Date();
 
-  weatherBody.style.display = "block";
-  weatherBody.innerHTML = `
-      <div class="location-deatils">
-        <div class="city">${weather.name}, ${weather.sys.country}</div>
-        <div class="date">${dateManage(today)}</div>
+  el.classList.remove("hidden");
+  el.innerHTML = `
+    <div class="font-bold text-lg">
+      <div>${weather.name}, ${weather.sys.country}</div>
+      <div>${dateManage(today)}</div>
+    </div>
+
+    <div class="pt-2">
+      <div class="text-6xl font-extrabold">${Math.round(weather.main.temp)}°C</div>
+      <div class="text-2xl mt-1">${weather.weather[0].main} 
+        <i class="${getIconClass(weather.weather[0].main)}"></i>
       </div>
-      <div class="weather-status">
-        <div class="temp">${Math.round(weather.main.temp)}°C </div>
-        <div class="weather">${weather.weather[0].main} <i class="${getIconClass(weather.weather[0].main)}"></i></div>
-        <div class="min-max">${Math.floor(weather.main.temp_min)}°C (min) / ${Math.ceil(weather.main.temp_max)}°C (max)</div>
-        <div class="updated-on">Updated as of ${getTime(today)}</div>
-      </div>
-      <hr>
-      <div class="day-details">
-         <div class="basic">Feels like ${weather.main.feels_like}°C | Humidity ${weather.main.humidity}% <br>
-         Pressure ${weather.main.pressure} mb | Wind ${weather.wind.speed} KMPH</div>
-      </div>
+      <div class="mt-2">${Math.floor(weather.main.temp_min)}°C (min) / ${Math.ceil(weather.main.temp_max)}°C (max)</div>
+      <div class="opacity-90 text-md">Updated at ${getTime(today)}</div>
+    </div>
+
+    <hr class="border-white/30">
+
+    <div class="text-sm leading-6">
+      Feels like ${weather.main.feels_like}°C |
+      Humidity ${weather.main.humidity}% <br>
+      Pressure ${weather.main.pressure} mb |
+      Wind ${weather.wind.speed} KMPH
+    </div>
   `;
 };
 
 export const changeBackground = status => {
-  const imageMap = {
+  const map = {
     Clouds: "clouds.jpg",
     Rain: "rainy.jpg",
     Clear: "clear.jpg",
@@ -37,5 +44,5 @@ export const changeBackground = status => {
     Haze: "mist.jpg",
     Fog: "mist.jpg"
   };
-  document.body.style.backgroundImage = `url(img/${imageMap[status] || "bg.jpg"})`;
+  document.body.style.backgroundImage = `url(img/${map[status] || "bg.jpg"})`;
 };
